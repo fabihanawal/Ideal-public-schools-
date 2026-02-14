@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { AdmissionApplication, HomeContent, FeatureItem, NoticeItem, GalleryItem, TeacherItem } from '../types';
+import { AdmissionApplication, HomeContent, TeacherItem } from '../types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface AdminPanelProps {
@@ -194,8 +194,31 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ applications, onUpdateStatus, o
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border">
-              <h3 className="text-lg font-bold mb-4 border-b pb-2">শিক্ষক ও কর্মচারী (Teachers & Staff)</h3>
-              <div className="space-y-6 max-h-[500px] overflow-y-auto pr-2">
+              <h3 className="text-lg font-bold mb-4 border-b pb-2">এআই সহকারী সেটিংস (AI Assistant)</h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase mb-1">স্বাগতম বার্তা (Welcome Message)</label>
+                  <input 
+                    type="text" className="w-full border p-2 rounded-lg"
+                    value={editableContent.aiAssistant.welcomeMessage}
+                    onChange={e => setEditableContent({...editableContent, aiAssistant: {...editableContent.aiAssistant, welcomeMessage: e.target.value}})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase mb-1">সিস্টেম ইন্সট্রাকশন (কিভাবে উত্তর দিবে)</label>
+                  <textarea 
+                    className="w-full border p-2 rounded-lg text-xs" rows={6}
+                    value={editableContent.aiAssistant.systemInstruction}
+                    onChange={e => setEditableContent({...editableContent, aiAssistant: {...editableContent.aiAssistant, systemInstruction: e.target.value}})}
+                  />
+                  <p className="text-[10px] text-gray-400 mt-1">* এখানে এআই এর আচরণ এবং স্কুলের তথ্য বিস্তারিত লিখুন।</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow-sm border">
+              <h3 className="text-lg font-bold mb-4 border-b pb-2">শিক্ষক ও কর্মচারী</h3>
+              <div className="space-y-6 max-h-[400px] overflow-y-auto pr-2">
                 {editableContent.teachers.map((teacher, idx) => (
                   <div key={teacher.id} className="p-4 border rounded-xl bg-gray-50 space-y-3 relative group">
                     <button 
@@ -207,7 +230,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ applications, onUpdateStatus, o
                     >✕</button>
                     <div className="flex gap-4">
                        <div className="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0 border">
-                         <img src={teacher.photo} alt="" className="w-full h-full object-cover" />
+                         {teacher.photo && <img src={teacher.photo} alt="" className="w-full h-full object-cover" />}
                        </div>
                        <div className="flex-grow space-y-2">
                           <input 
@@ -230,15 +253,6 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ applications, onUpdateStatus, o
                           />
                        </div>
                     </div>
-                    <textarea 
-                      placeholder="বিস্তারিত (শিক্ষা, অভিজ্ঞতা)" className="w-full border p-2 rounded text-xs" rows={2}
-                      value={teacher.details}
-                      onChange={e => {
-                        const newList = [...editableContent.teachers];
-                        newList[idx].details = e.target.value;
-                        setEditableContent({...editableContent, teachers: newList});
-                      }}
-                    />
                     <label className="block text-[10px] text-emerald-600 font-bold cursor-pointer hover:underline">
                        📷 ছবি পরিবর্তন করুন
                        <input type="file" className="hidden" onChange={e => handleFileToBase64(e, (b64) => {

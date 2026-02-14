@@ -1,20 +1,32 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { askGemini } from '../services/gemini';
+import { AIAssistantConfig } from '../types';
 
 interface Message {
   text: string;
   isBot: boolean;
 }
 
-const AIAssistant: React.FC = () => {
+interface AIAssistantProps {
+  config: AIAssistantConfig;
+}
+
+const AIAssistant: React.FC<AIAssistantProps> = ({ config }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { text: "আসসালামু আলাইকুম! আইডিয়াল পাবলিক স্কুল এন্ড কলেজে আপনাকে স্বাগতম। ভর্তি বা স্কুল সম্পর্কে কিছু জানতে চান?", isBot: true }
+    { text: config.welcomeMessage, isBot: true }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Sync initial message if config changes
+  useEffect(() => {
+    if (messages.length === 1 && messages[0].isBot) {
+      setMessages([{ text: config.welcomeMessage, isBot: true }]);
+    }
+  }, [config.welcomeMessage]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -32,7 +44,7 @@ const AIAssistant: React.FC = () => {
     setMessages(prev => [...prev, { text: userMsg, isBot: false }]);
     setIsTyping(true);
 
-    const botResponse = await askGemini(userMsg);
+    const botResponse = await askGemini(userMsg, config.systemInstruction);
     setMessages(prev => [...prev, { text: botResponse || "দুঃখিত, আমি উত্তরটি খুঁজে পাচ্ছি না।", isBot: true }]);
     setIsTyping(false);
   };

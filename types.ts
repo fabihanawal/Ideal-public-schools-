@@ -40,6 +40,11 @@ export interface GalleryItem {
   title: string;
 }
 
+export interface AIAssistantConfig {
+  systemInstruction: string;
+  welcomeMessage: string;
+}
+
 export interface HomeContent {
   hero: {
     title: string;
@@ -50,6 +55,7 @@ export interface HomeContent {
   notices: NoticeItem[];
   gallery: GalleryItem[];
   teachers: TeacherItem[];
+  aiAssistant: AIAssistantConfig;
   contact: {
     phone: string;
     address: string;

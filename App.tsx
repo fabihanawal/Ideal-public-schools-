@@ -34,6 +34,10 @@ const defaultHomeContent: HomeContent = {
   teachers: [
     { id: '1', name: 'মোঃ আব্দুর রহিম', designation: 'অধ্যক্ষ', photo: 'https://i.pravatar.cc/150?u=rahim', details: 'এম.এ (ইংরেজি), বি.এড। শিক্ষা ক্ষেত্রে ২০ বছরের অভিজ্ঞতা।' }
   ],
+  aiAssistant: {
+    welcomeMessage: "আসসালামু আলাইকুম! আইডিয়াল পাবলিক স্কুল এন্ড কলেজে আপনাকে স্বাগতম। ভর্তি বা স্কুল সম্পর্কে কিছু জানতে চান?",
+    systemInstruction: "You are an AI assistant for Ideal Public School and College, Jessore. Admissions open for 2026 session from Nursery to Class 10. Features: Experienced teachers, disciplined environment, multimedia classrooms. Address: Jessore. Contact: +880 1711-988399. Answer gracefully in Bengali."
+  },
   contact: {
     phone: "+880 1711-988399",
     address: "আইডিয়াল পাবলিক স্কুল এন্ড কলেজ, যশোর",
@@ -143,7 +147,7 @@ const App: React.FC = () => {
         )}
       </main>
 
-      <AIAssistant />
+      <AIAssistant config={homeContent.aiAssistant} />
       <Footer contact={homeContent.contact} />
     </div>
   );
