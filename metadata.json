@@ -1,0 +1,8 @@
+{
+  "name": "Ideal Public School & College, Jessore",
+  "description": "A modern landing page for Ideal Public School and College with an integrated admission system and admin dashboard.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
